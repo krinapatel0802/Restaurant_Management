@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub | Smart Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f2f5;
+            overflow: hidden;
+        }
+
+        /* FULLSCREEN BACKGROUND */
+        .bg-img {
+            position: fixed;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') center/cover;
+            z-index: -1;
+            transition: 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* TRANSITION OVERLAY */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ff5e62;
+            z-index: 1000;
+            transition: 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        /* THE GLASS CARD */
+        .glass-card {
+            width: 90%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 44px;
+            padding: 60px 45px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(40px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .logo-tag {
+            background: #ff5e62;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 58px;
+            line-height: 0.95;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 22px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            background: #ff5e62;
+            box-shadow: 0 20px 40px rgba(255, 94, 98, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f1f3f5;
+            color: #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        /* Subtle floating animation for the card */
+        .glass-card {
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2), float 6s ease-in-out infinite 0.8s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="loader"></div>
+<div class="bg-img" id="bg"></div>
+
+<div class="glass-card">
+    <div class="logo-tag">The Smart Kitchen</div>
+    <h1>FOODHUB</h1>
+    <p>Gourmet meals, real-time tracking, and effortless dining at your fingertips.</p>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" onclick="changePage('food_login.html')">
+            SIGN IN TO ORDER <i class="ph-bold ph-arrow-right"></i>
+        </button>
+        <button class="btn btn-secondary" onclick="changePage('signup.html')">
+            JOIN THE COMMUNITY
+        </button>
+    </div>
+</div>
+
+<script>
+    function changePage(url) {
+        // Slide in the loader
+        document.getElementById('loader').style.left = '0';
+
+        // Zoom the background image for a cinematic feel
+        document.getElementById('bg').style.transform = 'scale(1.2) rotate(2deg)';
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 600);
+    }
+</script>
+</body>
+</html>

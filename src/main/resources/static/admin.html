@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - FoodHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+    <style>
+        /* 1. VARIABLES & ROOT */
+ :root {
+     --primary: #ff5e62;
+     --dark: #1a1a1a;
+     --glass: rgba(255, 255, 255, 0.95);
+     --bg-overlay: rgba(0,0,0,0.6);
+ }
+
+ /* 2. GLOBAL RESET */
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Plus Jakarta Sans', sans-serif;
+     background: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                 url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80");
+     background-size: cover;
+     background-position: center;
+     background-attachment: fixed;
+     min-height: 100vh;
+     color: var(--dark);
+ }
+
+ /* 3. LAYOUT: HEADER & NAVIGATION */
+ .header {
+     background: var(--dark);
+     padding: 15px 40px;
+     color: #fff;
+     position: sticky;
+     top: 0;
+     z-index: 100;
+     border-bottom: 3px solid var(--primary);
+     box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+ }
+
+ .header-content {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ .header-title-row {
+     display: flex;
+     align-items: center;
+     gap: 15px;
+ }
+
+ .header h1 {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 24px;
+     text-transform: uppercase;
+     letter-spacing: -1px;
+ }
+
+ .header-subtitle {
+     font-size: 10px;
+     opacity: 0.7;
+     font-weight: 800;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+     margin-top: 2px;
+ }
+
+ .nav-tabs {
+     background: rgba(255, 255, 255, 0.9);
+     padding: 12px 40px;
+     display: flex;
+     gap: 10px;
+     backdrop-filter: blur(15px);
+     border-bottom: 1px solid #eee;
+     overflow-x: auto;
+ }
+
+ /* 4. MAIN DASHBOARD & SECTIONS */
+ .dashboard {
+     padding: 30px 40px;
+     max-width: 1400px;
+     margin: 0 auto;
+ }
+
+ .section {
+     background-color: var(--glass);
+     padding: 30px;
+     border-radius: 35px;
+     box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+     margin-bottom: 30px;
+     border: 1px solid white;
+ }
+
+ .section-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 25px;
+ }
+
+ .section h2 {
+     font-family: 'Montserrat';
+     font-size: 20px;
+     text-transform: uppercase;
+ }
+
+ .tab-content {
+     display: none;
+     animation: fadeIn 0.4s ease;
+ }
+
+ .tab-content.active {
+     display: block;
+ }
+
+ /* 5. BUTTONS & INTERACTABLES */
+ .btn {
+     padding: 10px 18px;
+     border: none;
+     border-radius: 12px;
+     font-weight: 800;
+     cursor: pointer;
+     transition: 0.3s;
+     font-size: 10px;
+     text-transform: uppercase;
+ }
+ /* Specific styling for the logout button to fit the dark header */
+.btn-logout {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4);
+}
+
+ .btn-primary { background: var(--dark); color: white; }
+ .btn-primary:hover { background: var(--primary); }
+ .btn-cancel { background: #eee; color: var(--dark); margin-right: 10px; }
+ .btn-edit { background: #2ecc71; color: white; margin-right: 5px; }
+ .btn-danger { background: var(--primary); color: white; }
+
+ .tab-btn {
+     padding: 10px 20px;
+     border: none;
+     background: transparent;
+     color: var(--dark);
+     border-radius: 50px;
+     cursor: pointer;
+     font-weight: 800;
+     font-size: 12px;
+     transition: 0.3s;
+     white-space: nowrap;
+ }
+
+ .tab-btn.active { background: var(--dark); color: white; }
+
+ /* 6. DATA DISPLAY: TABLES & LISTS */
+ table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+ th { padding: 15px; text-align: left; font-weight: 800; text-transform: uppercase; font-size: 11px; opacity: 0.6; color: var(--dark); }
+ td { padding: 15px; background: white; font-weight: 600; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-size: 14px; }
+ tr td:first-child { border-radius: 20px 0 0 20px; border-left: 1px solid #eee; }
+ tr td:last-child { border-radius: 0 20px 20px 0; border-right: 1px solid #eee; }
+
+ .menu-list { display: flex; flex-direction: column; gap: 12px; }
+ .menu-list-item {
+     background: white; padding: 15px 25px; border-radius: 20px;
+     display: flex; align-items: center; justify-content: space-between;
+     box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
+     border: 1px solid #eee;
+ }
+
+ .item-info { display: flex; align-items: center; gap: 20px; flex: 1; }
+ .item-img-small { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; background: #f8f9fa; }
+ .item-emoji-small { font-size: 30px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 12px; }
+ .item-details h4 { font-family: 'Montserrat'; text-transform: uppercase; font-size: 15px; }
+ .item-details p { font-size: 11px; font-weight: 800; opacity: 0.5; text-transform: uppercase; }
+ .item-price-tag { font-family: 'Montserrat'; font-weight: 900; color: #28a745; font-size: 18px; margin: 0 30px; }
+
+ /* 7. MODALS & FORMS */
+ .modal {
+     display: none;
+     position: fixed;
+     top: 0; left: 0;
+     width: 100%; height: 100%;
+     background: rgba(0, 0, 0, 0.7);
+     z-index: 1000;
+     justify-content: center;
+     align-items: center;
+     backdrop-filter: blur(5px);
+ }
+
+ .modal.show { display: flex; }
+ .modal-content { background: white; padding: 40px; border-radius: 35px; max-width: 500px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+ .modal-content h3 { font-family: 'Montserrat'; text-transform: uppercase; margin-bottom: 20px; font-size: 22px; text-align: center; }
+
+ .form-group { margin-bottom: 15px; }
+ .form-group label { display: block; margin-bottom: 8px; font-weight: 800; text-transform: uppercase; font-size: 11px; opacity: 0.6; }
+ .form-group input, .form-group select { width: 100%; padding: 12px 18px; border: 2px solid #eee; border-radius: 15px; font-family: inherit; font-weight: 600; outline: none; transition: 0.3s; }
+
+ /* 8. TOAST NOTIFICATIONS */
+ #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+ .toast {
+     background: white; padding: 15px 25px; border-radius: 15px;
+     box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 10px;
+     display: flex; align-items: center; gap: 12px; font-weight: 800;
+     animation: slideIn 0.4s ease forwards; border-left: 5px solid #2ecc71;
+     font-size: 13px; text-transform: uppercase;
+ }
+ .toast.error { border-left-color: var(--primary); }
+
+ /* 9. STATS & MISC */
+ .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
+ .card { background: var(--glass); padding: 30px; border-radius: 30px; border: 1px solid white; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+ .card h2 { font-family: 'Montserrat'; color: var(--primary); font-size: 32px; }
+ .stars-display { color: #f1c40f; font-size: 18px; letter-spacing: 2px; }
+
+ /* 10. ANIMATIONS */
+ @keyframes slideIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+ @keyframes fadeOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+ @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div class="header">
+    <div class="header-content">
+        <div class="header-left">
+            <div class="header-title-row">
+                <span style="font-size: 30px;">🍽️</span>
+                <h1>FoodHub Admin</h1>
+            </div>
+            <div class="header-subtitle">Smart Restaurant Ordering System - Kitchen & Stats Control</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <span id="adminNameDisplay" style="font-weight: 800; font-size: 12px; text-transform: uppercase;">Welcome!</span>
+            <button class="logout-btn" onclick="logout()" style="background: white; color: var(--dark); border: none; padding: 8px 18px; border-radius: 50px; font-weight: 800; cursor: pointer; font-size: 11px;">LOGOUT</button>
+        </div>
+    </div>
+</div>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+    <button class="tab-btn" onclick="showTab('menu')">🍴 Manage Menu</button>
+    <button class="tab-btn" onclick="showTab('orders')">📋 Orders</button>
+    <button class="tab-btn" onclick="showTab('staff')">👨‍🍳 Manage Chef</button>
+    <button class="tab-btn" onclick="showTab('feedback')">⭐ Feedbacks</button>
+    <button class="tab-btn" onclick="showTab('reports')">📈 Reports</button>
+</div>
+
+<div class="dashboard">
+    <div id="dashboard" class="tab-content active">
+        <div class="stats">
+            <div class="card"><h2><span id="totalOrders">0</span></h2><p>Total Orders</p></div>
+            <div class="card"><h2><span id="todayRevenue">₹0</span></h2><p>Today's Revenue</p></div>
+            <div class="card"><h2><span id="activeTables">0</span></h2><p>Active Orders</p></div>
+            <div class="card"><h2><span id="pendingOrders">0</span></h2><p>Pending Orders</p></div>
+        </div>
+        <div class="section">
+            <h2>📋 Recent Orders</h2>
+            <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="recentOrdersTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="menu" class="tab-content">
+        <div class="section">
+            <div class="section-header">
+                <h2>🍴 Menu Items</h2>
+                <button class="btn btn-primary" onclick="openAddMenuModal()">➕ Add New Item</button>
+            </div>
+            <div id="menuGrid" class="menu-list"></div>
+        </div>
+    </div>
+
+    <div id="orders" class="tab-content">
+        <div class="section">
+            <h2>📋 All Orders</h2>
+            <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>Date & Time</th><th>Actions</th></tr></thead>
+                <tbody id="allOrdersTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="staff" class="tab-content">
+        <div class="section">
+            <div class="section-header">
+                <h2>👨‍🍳 Chef Management</h2>
+                <button class="btn btn-primary" onclick="openAddStaffModal()">➕ Add Chef</button>
+            </div>
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+                <tbody id="staffTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="feedback" class="tab-content">
+        <div class="section">
+            <h2>⭐ Customer Feedbacks</h2>
+            <table>
+                <thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th>Date</th><th>Action</th></tr></thead>
+                <tbody id="feedbackList"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="reports" class="tab-content">
+        <div class="stats">
+            <div class="card"><h2 id="dailySales">₹0</h2><p>Daily Sales</p></div>
+            <div class="card"><h2 id="weeklySales">₹0</h2><p>Weekly Sales</p></div>
+            <div class="card"><h2 id="topItem">-</h2><p>Top Selling Item</p></div>
+        </div>
+        <div class="section">
+            <h3>Sales Trend (Last 7 Days)</h3>
+            <div id="dailyChart" style="margin-top:20px;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="menuModal" class="modal">
+    <div class="modal-content">
+        <h3 id="menuModalTitle">Add Menu Item</h3>
+        <form id="menuForm">
+            <input type="hidden" id="menuItemId">
+            <div class="form-group"><label>Name</label><input type="text" id="itemName" required></div>
+            <div class="form-group"><label>Category</label><select id="itemCategory"><option>Appetizer</option><option>Main Course</option><option>Dessert</option><option>Beverage</option></select></div>
+            <div class="form-group"><label>Cuisine</label><select id="itemCuisine"><option>Indian</option><option>Chinese</option><option>Italian</option><option>Mexican</option></select></div>
+            <div class="form-group"><label>Price (₹)</label><input type="number" id="itemPrice" step="0.01" required></div>
+            <div class="form-group"><label>Image URL</label><input type="text" id="itemImage" placeholder="Paste link (https://...)"></div>
+            <div class="form-group"><label>Availability</label><select id="itemAvailability"><option value="true">Available</option><option value="false">Unavailable</option></select></div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-cancel" onclick="closeMenuModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="staffModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Chef</h3>
+        <form id="staffForm">
+            <div class="form-group"><label>Name</label><input type="text" id="staffName" required></div>
+            <div class="form-group"><label>Username</label><input type="text" id="staffUsername" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="staffEmail" required></div>
+            <div class="form-group"><label>Password</label><input type="password" id="staffPassword" required></div>
+            <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-cancel" onclick="closeStaffModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Chef</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="confirmModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+        <h3 style="margin-bottom: 15px;">Are you sure?</h3>
+        <p style="margin-bottom: 25px; opacity: 0.6; font-weight: 600;">Do you really want to delete this? This action cannot be undone.</p>
+        <div style="display:flex; justify-content:center; gap:15px;">
+            <button class="btn" onclick="closeConfirmModal()" style="background:#eee;">Cancel</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/api";
+    let feedbackIdToDelete = null;
+
+    /** HELPER TO FORMAT DATES TO DD/MM/YYYY **/
+    function formatDate(timestamp) {
+        if (!timestamp) return "-";
+        const date = new Date(timestamp);
+        const d = String(date.getDate()).padStart(2, '0');
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const y = date.getFullYear();
+        return `${d}/${m}/${y}`;
+    }
+
+    /** HELPER TO FORMAT DATE AND TIME **/
+    function formatDateTime(timestamp) {
+        if (!timestamp) return "-";
+        const date = new Date(timestamp);
+        const d = String(date.getDate()).padStart(2, '0');
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const y = date.getFullYear();
+        const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return `${d}/${m}/${y} ${time}`;
+    }
+
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+        toast.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span> ${message}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.animation = 'fadeOut 0.4s ease forwards';
+            setTimeout(() => toast.remove(), 400);
+        }, 3000);
+    }
+
+    function showTab(tabName){
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        if(event && event.target) event.target.classList.add('active');
+
+        if(tabName === 'dashboard') loadDashboard();
+        if(tabName === 'menu') loadMenu();
+        if(tabName === 'orders') loadAllOrders();
+        if(tabName === 'staff') loadStaff();
+        if(tabName === 'feedback') loadFeedback();
+        if(tabName === 'reports') loadReports();
+    }
+
+    async function loadDashboard(){
+        try {
+            const [orders, stats] = await Promise.all([
+                fetch(`${API_URL}/orders`).then(r => r.json()),
+                fetch(`${API_URL}/orders/stats`).then(r => r.json())
+            ]);
+            document.getElementById('totalOrders').textContent = stats.totalOrders || 0;
+            document.getElementById('pendingOrders').textContent = stats.pendingOrders || 0;
+            const today = new Date().toLocaleDateString();
+            const rev = orders.reduce((sum, o) => {
+                const oDate = new Date(o.timestamp).toLocaleDateString();
+                // Revenue counted for orders marked as Served/Delivered
+                return (oDate === today && (o.status === 'SERVED' || o.status === 'DELIVERED')) ? sum + parseFloat(o.total || 0) : sum;
+            }, 0);
+            document.getElementById('todayRevenue').textContent = '₹' + rev.toFixed(2);
+            document.getElementById('activeTables').textContent = orders.filter(o => o.status === 'PENDING' || o.status === 'PREPARING').length;
+            document.getElementById('recentOrdersTable').innerHTML = orders.slice(0, 5).map(o => `
+                <tr><td>#${o.id}</td><td>${o.customerName}</td><td>${o.items ? o.items.length : 0} items</td><td>₹${o.total}</td><td>${o.status === 'SERVED' ? 'DELIVERED' : o.status}</td><td>${formatDate(o.timestamp)}</td></tr>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+
+    async function loadMenu(){
+        try {
+            const items = await fetch(`${API_URL}/menu`).then(r => r.json());
+            document.getElementById('menuGrid').innerHTML = items.map(item => `
+                <div class="menu-list-item">
+                    <div class="item-info">
+                        ${item.image && item.image.startsWith('http')
+                            ? `<img src="${item.image}" class="item-img-small">`
+                            : `<div class="item-emoji-small">🍽️</div>`}
+                        <div class="item-details">
+                            <h4>${item.name}</h4>
+                            <p>${item.cuisine} • ${item.category}</p>
+                        </div>
+                    </div>
+                    <div class="item-price-tag">₹${item.price}</div>
+                    <div class="item-actions">
+                        <button class="btn btn-edit" onclick='editMenuItem(${JSON.stringify(item)})'>Edit</button>
+                        <button class="btn btn-danger" onclick="deleteMenuItem(${item.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+
+    async function loadFeedback() {
+        try {
+            const res = await fetch(`${API_URL}/feedbacks`);
+            const feedbacks = await res.json();
+            const list = document.getElementById('feedbackList');
+            if(!feedbacks || feedbacks.length === 0) {
+                list.innerHTML = "<tr><td colspan='5' style='text-align:center'>No feedbacks yet.</td></tr>";
+                return;
+            }
+            list.innerHTML = feedbacks.map(f => `
+                <tr>
+                    <td><b>${f.customerName}</b></td>
+                    <td class="stars-display">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</td>
+                    <td>${f.reviewText}</td>
+                    <td>${formatDate(f.timestamp)}</td>
+                    <td><button class="btn btn-danger" onclick="openConfirmModal(${f.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+
+    function openConfirmModal(id) {
+        feedbackIdToDelete = id;
+        document.getElementById('confirmModal').classList.add('show');
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmModal').classList.remove('show');
+        feedbackIdToDelete = null;
+    }
+
+    document.getElementById('confirmDeleteBtn').onclick = async function() {
+        if(feedbackIdToDelete) {
+            try {
+                await fetch(`${API_URL}/feedbacks/${feedbackIdToDelete}`, { method: 'DELETE' });
+                showToast("Feedback removed", "success");
+                closeConfirmModal();
+                loadFeedback();
+            } catch(e) {
+                showToast("Error deleting feedback", "error");
+            }
+        }
+    };
+
+    async function loadReports() {
+        try {
+            const orders = await fetch(`${API_URL}/orders`).then(r => r.json());
+            const todayStr = new Date().toLocaleDateString();
+            const dSales = orders.filter(o => new Date(o.timestamp).toLocaleDateString() === todayStr && (o.status === 'SERVED' || o.status === 'DELIVERED')).reduce((sum, o) => sum + parseFloat(o.total || 0), 0);
+            document.getElementById('dailySales').textContent = '₹' + dSales.toFixed(2);
+            const oneWeekAgo = new Date(); oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            const wSales = orders.filter(o => new Date(o.timestamp) >= oneWeekAgo && (o.status === 'SERVED' || o.status === 'DELIVERED')).reduce((sum, o) => sum + parseFloat(o.total || 0), 0);
+            document.getElementById('weeklySales').textContent = '₹' + wSales.toFixed(2);
+            const counts = {};
+            orders.forEach(o => { if((o.status === 'SERVED' || o.status === 'DELIVERED') && o.items) o.items.forEach(i => counts[i.name] = (counts[i.name] || 0) + (i.quantity || 1)); });
+            document.getElementById('topItem').textContent = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b, 'N/A');
+            renderDailyChart(orders);
+        } catch(e) { console.error(e); }
+    }
+
+    function renderDailyChart(orders) {
+        const chart = document.getElementById('dailyChart');
+        const last7Days = [];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(); d.setDate(d.getDate() - i);
+            const dStr = d.toLocaleDateString();
+            const dayTotal = orders.filter(o => new Date(o.timestamp).toLocaleDateString() === dStr && (o.status === 'SERVED' || o.status === 'DELIVERED')).reduce((sum, o) => sum + parseFloat(o.total || 0), 0);
+            last7Days.push({ label: d.toLocaleDateString('en-US', { weekday: 'short' }), value: dayTotal });
+        }
+        const max = Math.max(...last7Days.map(d => d.value), 100);
+        chart.innerHTML = `<div style="display:flex; align-items:flex-end; height:180px; gap:15px; border-bottom:2px solid #eee; background: white; padding: 20px; border-radius: 20px;">
+            ${last7Days.map(d => `<div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+                <small style="font-size:10px; font-weight:800; color:var(--primary);">₹${d.value.toFixed(0)}</small>
+                <div style="width:100%; max-width:35px; height:${(d.value/max)*140}px; background:var(--dark); border-radius:8px 8px 0 0;"></div>
+                <small style="font-weight:800; text-transform:uppercase; font-size:9px; margin-top:5px; opacity:0.5;">${d.label}</small>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    async function loadAllOrders(){
+        try {
+            const orders = await fetch(`${API_URL}/orders`).then(r => r.json());
+            document.getElementById('allOrdersTable').innerHTML = orders.map(o => `
+                <tr><td>#${o.id}</td><td>${o.customerName}</td><td>${o.items ? o.items.map(i=>i.name).join(', ') : ''}</td><td>₹${o.total}</td><td><span class="btn" style="background:#eee; color:var(--dark); padding:5px 10px;">${o.status === 'SERVED' ? 'DELIVERED' : o.status}</span></td><td>${formatDateTime(o.timestamp)}</td>
+                <td><button onclick="updateOrderStatus(${o.id},'PREPARING')" class="btn btn-primary">Cook</button></td></tr>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+
+    document.getElementById('staffForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const chefData = {
+            name: document.getElementById('staffName').value,
+            username: document.getElementById('staffUsername').value,
+            email: document.getElementById('staffEmail').value,
+            password: document.getElementById('staffPassword').value,
+            role: 'CHEF'
+        };
+        try {
+            const res = await fetch(`${API_URL}/chefs/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(chefData)
+            });
+            if (res.ok) {
+                showToast("👨‍🍳 Chef added successfully!");
+                closeStaffModal();
+                loadStaff();
+                document.getElementById('staffForm').reset();
+            } else {
+                const err = await res.text();
+                showToast("Error: " + err, "error");
+            }
+        } catch (e) { showToast("Server Error", "error"); }
+    };
+
+    async function loadStaff(){
+        try {
+            const res = await fetch(`${API_URL}/chefs`);
+            const chefs = await res.json();
+            const staffTable = document.getElementById('staffTable');
+            staffTable.innerHTML = chefs.map(u => `
+                <tr>
+                    <td>${u.id}</td>
+                    <td><b>${u.name}</b></td>
+                    <td>${u.username}</td>
+                    <td>${u.email}</td>
+                    <td>${u.role || 'CHEF'}</td>
+                    <td><button class="btn btn-danger" onclick="deleteUser(${u.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        } catch(e) { console.error("Error loading staff:", e); }
+    }
+
+    async function deleteUser(id) {
+        if (confirm("Remove this chef?")) {
+            try {
+                await fetch(`${API_URL}/chefs/${id}`, { method: 'DELETE' });
+                showToast("Chef removed", "error");
+                loadStaff();
+            } catch (e) { showToast("Error deleting", "error"); }
+        }
+    }
+
+    function openAddMenuModal(){ document.getElementById('menuForm').reset(); document.getElementById('menuItemId').value = ''; document.getElementById('menuModal').classList.add('show'); }
+    function closeMenuModal(){ document.getElementById('menuModal').classList.remove('show'); }
+    function openAddStaffModal(){ document.getElementById('staffModal').classList.add('show'); }
+    function closeStaffModal(){ document.getElementById('staffModal').classList.remove('show'); }
+
+    function editMenuItem(item){
+        document.getElementById('menuItemId').value = item.id;
+        document.getElementById('itemName').value = item.name;
+        document.getElementById('itemCategory').value = item.category;
+        document.getElementById('itemCuisine').value = item.cuisine;
+        document.getElementById('itemPrice').value = item.price;
+        document.getElementById('itemImage').value = item.image || '';
+        document.getElementById('itemAvailability').value = item.available;
+        document.getElementById('menuModal').classList.add('show');
+    }
+
+    document.getElementById('menuForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('menuItemId').value;
+        const data = {
+            name: document.getElementById('itemName').value,
+            category: document.getElementById('itemCategory').value,
+            cuisine: document.getElementById('itemCuisine').value,
+            price: document.getElementById('itemPrice').value,
+            image: document.getElementById('itemImage').value || '🍽️',
+            available: document.getElementById('itemAvailability').value === 'true'
+        };
+        await fetch(id ? `${API_URL}/menu/${id}` : `${API_URL}/menu`, {
+            method: id ? 'PUT' : 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        showToast("Menu updated successfully");
+        closeMenuModal(); loadMenu();
+    };
+
+    async function deleteMenuItem(id){ if(confirm('Delete?')){ await fetch(`${API_URL}/menu/${id}`, {method:'DELETE'}); showToast("Item deleted", "error"); loadMenu(); } }
+    async function updateOrderStatus(id, s){ await fetch(`${API_URL}/orders/${id}/status?status=${s}`, {method:'PATCH'}); loadAllOrders(); }
+
+    function logout(){ localStorage.clear(); window.location.href="food_login.html"; }
+    window.onload = loadDashboard;
+</script>
+</body>
+</html>

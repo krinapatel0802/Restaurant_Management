@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodHub | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f0f2f5;
+        overflow: hidden;
+    }
+
+    /* MATCHING HOME BACKGROUND */
+    .bg-img {
+        position: fixed;
+        inset: 0;
+        background: url('https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1920&q=80') center/cover;
+        z-index: -1;
+        transition: 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* TRANSITION OVERLAY */
+    #loader {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: #ff5e62;
+        z-index: 1000;
+        transition: 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    /* THE MATCHING GLASS CARD */
+    .glass-card {
+        width: 90%;
+        max-width: 440px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 44px;
+        padding: 50px 40px;
+        text-align: center;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+        animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    }
+
+    @keyframes popIn {
+        from { opacity: 0; transform: scale(0.9) translateY(40px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .logo-tag {
+        background: #ff5e62;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 42px;
+        line-height: 1;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+    }
+
+    /* FORM STYLING */
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #1a1a1a;
+        font-weight: 800;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #eef0f2;
+        border-radius: 18px;
+        font-size: 15px;
+        transition: 0.3s;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #ff5e62;
+        background: white;
+    }
+
+    /* BUTTON STYLING */
+    .btn {
+        width: 100%;
+        padding: 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #1a1a1a;
+        color: white;
+        margin-top: 10px;
+    }
+
+    .btn:hover {
+        transform: translateY(-5px);
+        background: #ff5e62;
+        box-shadow: 0 15px 30px rgba(255, 94, 98, 0.3);
+    }
+
+    /* MESSAGES */
+    .message {
+        padding: 14px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        display: none;
+    }
+    .message.success { background: #e7f9ee; color: #2ecc71; }
+    .message.error { background: #fff0f0; color: #eb4d4b; }
+    .message.show { display: block; }
+
+    .links-area {
+        margin-top: 25px;
+        font-size: 14px;
+    }
+
+    .links-area a {
+        color: #1a1a1a;
+        text-decoration: none;
+        font-weight: 800;
+        cursor: pointer;
+        border-bottom: 2px solid #ff5e62;
+        transition: 0.3s;
+    }
+
+    .links-area a:hover {
+        color: #ff5e62;
+    }
+
+    .back-home {
+        display: block;
+        margin-top: 20px;
+        font-size: 12px;
+        opacity: 0.6;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        color: #1a1a1a;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="loader"></div>
+<div class="bg-img" id="bg"></div>
+
+<div class="glass-card">
+  <div class="logo-tag">Member Access</div>
+  <h1>LOGIN</h1>
+
+  <div id="loginMessage" class="message"></div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUsername" placeholder="Enter your username" required>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" required>
+    </div>
+
+    <div class="form-group">
+      <label>Access Level</label>
+      <select id="loginRole" required>
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="admin">Admin</option>
+        <option value="chef">Chef</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn">LOGIN TO SYSTEM <i class="ph-bold ph-sign-in"></i></button>
+  </form>
+
+  <div class="links-area">
+    Don't have an account? <a onclick="triggerTransition('signup.html')">Sign Up</a>
+    <a onclick="triggerTransition('home.html')" class="back-home">← Back to Home</a>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'http://localhost:8080/api/users';
+
+  function triggerTransition(url) {
+      document.getElementById('loader').style.left = '0';
+      document.getElementById('bg').style.transform = 'scale(1.2) rotate(2deg)';
+      setTimeout(() => { window.location.href = url; }, 600);
+  }
+
+  function showMessage(elementId, message, type) {
+      const messageEl = document.getElementById(elementId);
+      messageEl.textContent = message;
+      messageEl.className = `message ${type} show`;
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const usernameVal = document.getElementById('loginUsername').value;
+      const roleVal = document.getElementById('loginRole').value;
+
+      const loginData = {
+          username: usernameVal,
+          password: document.getElementById('loginPassword').value,
+          role: roleVal
+      };
+
+      try {
+          const response = await fetch(`${API_URL}/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(loginData)
+          });
+
+          const result = (await response.text()).trim();
+
+          if (/^\d+$/.test(result)) {
+              showMessage('loginMessage', 'Identity verified. Entering...', 'success');
+
+              localStorage.clear();
+              localStorage.setItem("userId", result);
+              localStorage.setItem("role", roleVal.toLowerCase());
+              localStorage.setItem("userName", usernameVal);
+
+              setTimeout(() => {
+                  const role = roleVal.toLowerCase();
+                  if (role === "admin") window.location.href = "admin.html";
+                  else if (role === "chef") window.location.href = "chef.html";
+                  else window.location.href = "customer.html";
+              }, 800);
+
+          } else {
+              showMessage('loginMessage', result, 'error');
+          }
+
+      } catch (error) {
+          showMessage('loginMessage', 'Connection failed. Check server.', 'error');
+      }
+  });
+</script>
+
+</body>
+</html>
